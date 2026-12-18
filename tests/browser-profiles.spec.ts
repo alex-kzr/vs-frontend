@@ -32,10 +32,14 @@ test('browser profiles preserve separate queries, filtered discoveries and prove
  expect(retry.ok()).toBeTruthy();
  await page.reload();await page.getByRole('link',{name:'Связанные вакансии'}).click();
  await expect(page.getByRole('heading',{name:'Synthetic browser Agent Engineer'})).toBeVisible();
+ const listUrl=page.url();const popup=page.waitForEvent('popup');
  await page.getByRole('link').filter({has:page.getByRole('heading',{name:'Synthetic browser Agent Engineer'})}).click();
- await page.getByText('Данные просмотра HH в браузере',{exact:true}).click();
- await expect(page.locator('pre').filter({hasText:'hh-browser'})).toContainText('Country unspecified.');
- await page.reload();await expect(page.getByRole('heading',{name:'Synthetic browser Agent Engineer',exact:true})).toBeVisible();
+ const detail=await popup;
+ await expect(detail).toHaveURL('/vacancies/'+imported.vacancy_id);
+ await expect(page).toHaveURL(listUrl);
+ await detail.getByText('Данные просмотра HH в браузере',{exact:true}).click();
+ await expect(detail.locator('pre').filter({hasText:'hh-browser'})).toContainText('Country unspecified.');
+ await detail.reload();await expect(detail.getByRole('heading',{name:'Synthetic browser Agent Engineer',exact:true})).toBeVisible();
  const history=await request.get('/api/v1/vacancies/'+imported.vacancy_id+'/discoveries');
  expect((await history.json()).items).toHaveLength(1);
  await page.goto('/vacancies?search_configuration_id='+second.id);

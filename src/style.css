@@ -34,3 +34,14 @@
 .page h1,.hint{overflow-wrap:anywhere}
 
 .cv-dialog{border:1px solid #cad5e2;border-radius:16px;padding:24px;max-width:min(560px,calc(100vw - 32px));color:#24364d}.cv-dialog::backdrop{background:#17243a88}.danger{border-color:#a94444;color:#9b2929}.cv-dialog .actions{flex-wrap:wrap}
+
+.rating-options{display:flex;gap:6px;flex-wrap:wrap}
+.rating-options label{position:relative;cursor:pointer}
+.rating-options input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;height:100%;width:100%}
+.rating-options label>span{display:block;padding:9px 11px;border:1px solid #cad9cb;border-radius:8px;color:#465e50;font-size:.85rem;white-space:nowrap}
+.rating-options label:hover>span{background:#eef5eb}
+.rating-options input:checked+span{background:#237457;border-color:#237457;color:white}
+.rating-options input:focus-visible+span{outline:2px solid #237457;outline-offset:2px}
+.record-title{display:flex;align-items:baseline;gap:8px;margin-bottom:.2rem}
+.record-title h3{margin:0;overflow-wrap:anywhere}
+.rating-score{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;color:#865b0d;font-size:.9rem}

@@ -8,7 +8,7 @@ export interface Lookup extends RecordBase {code:string;label?:string;name?:stri
 export interface Contact extends RecordBase {company_id:string;display_name:string;email:string|null;profile_url:string|null;notes:string|null;role_ids:string[];roles:Lookup[]}
 export interface Reference extends RecordBase {vacancy_id:string;source_id:string;external_vacancy_id:string|null;external_url:string|null;first_seen_at:string;last_seen_at:string;link_basis:string}
 export interface Vacancy extends RecordBase {
- company_id:string;company:{id:string;name:string};title:string;description:string|null;location:string|null;work_format:string|null;employment_type:string|null;salary_min:number|null;salary_max:number|null;salary_currency:string|null;public_url:string|null;status:string;notes:string|null;first_seen_at:string;last_seen_at:string;source_count:number;source_references?:Reference[]
+ company_id:string;company:{id:string;name:string};title:string;description:string|null;location:string|null;work_format:string|null;employment_type:string|null;salary_min:number|null;salary_max:number|null;salary_currency:string|null;public_url:string|null;status:string;rating:number|null;notes:string|null;first_seen_at:string;last_seen_at:string;source_count:number;source_references?:Reference[]
 }
 export interface Participant extends RecordBase {conversation_id:string;participant_key:string;participant_kind:'user'|'contact'|'unknown';contact_id:string|null;display_name:string}
 export interface Conversation extends RecordBase {company_id:string;vacancy_id:string|null;channel_id:string;external_conversation_id:string|null;subject:string|null;started_at:string|null;last_message_at:string|null;participants?:Participant[]}

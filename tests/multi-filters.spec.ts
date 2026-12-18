@@ -108,3 +108,24 @@ test('clearing selections and empty search recover without modifying vacancy rec
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  await page.screenshot({path:'test-results/multi-filters-mobile.png',fullPage:true});
 });
+
+test('rating filter combines multiple scores and unrated vacancies with status',async({page,request})=>{
+ const {rows,suffix}=await fixture(request);
+ for(const [index,rating] of [[0,5],[1,5],[3,4]] as const){
+  expect((await request.patch('/api/v1/vacancies/'+rows[index],{data:{rating}})).ok()).toBeTruthy();
+ }
+ await page.goto('/vacancies?q='+suffix+'&status=new');
+ const filter=page.locator('.checkbox-filter').filter({has:page.locator('.filter-caption',{hasText:'Рейтинг'})});
+ await filter.locator('summary').click();
+ for(const score of ['★ 4','★ 5'])await filter.getByRole('checkbox',{name:score,exact:true}).check();
+ await filter.locator('summary').click();
+ await page.getByRole('button',{name:'Применить фильтры'}).click();
+ await expect(page).toHaveURL(/rating=4&rating=5/);
+ await expect(page.locator('.record-row')).toHaveCount(2);
+ await expect(page.locator('.rating-score')).toHaveText(['5','4']);
+ await page.goto('/vacancies?q='+suffix+'&status=saved&rating=0');
+ await expect(page.locator('.record-row')).toHaveCount(2);
+ await expect(page.locator('.rating-score')).toHaveCount(0);
+ await filter.locator('summary').click();
+ await expect(filter.getByRole('checkbox',{name:'Без оценки'})).toBeChecked();
+});

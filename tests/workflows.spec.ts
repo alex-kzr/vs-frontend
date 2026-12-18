@@ -21,9 +21,12 @@ test('complete search, discovery, contact, conversation and status workflow',asy
  await expect(page.getByText('Импортировано в SQLite.')).toBeVisible();await page.getByRole('link',{name:'Открыть вакансию →',exact:true}).click();await page.waitForURL(url=>url.pathname.startsWith('/vacancies/') && url.pathname!=='/vacancies/new');
  await expect(page.getByRole('heading',{name:'Rust Backend Engineer',exact:true})).toBeVisible();
  const vacancy=page.url().split('/').at(-1)!;
- await page.getByRole('radio',{name:'Сохранена',exact:true}).check();await page.getByLabel('Заметки',{exact:true}).fill('Ask about hours');await page.getByRole('button',{name:'Сохранить изменения'}).click();
- await expect(page.getByRole('status')).toContainText('Сохранено в SQLite.');await page.reload();await expect(page.getByLabel('Заметки',{exact:true})).toHaveValue('Ask about hours');
+ await expect(page.locator('#rating label')).toHaveText(['Без оценки','★ 1','★ 2','★ 3','★ 4','★ 5']);
+ await page.getByRole('radio',{name:'Сохранена',exact:true}).check();await page.getByRole('radio',{name:'5',exact:true}).check();await page.getByLabel('Заметки',{exact:true}).fill('Ask about hours');await page.getByRole('button',{name:'Сохранить изменения'}).click();
+ await expect(page.getByRole('status')).toContainText('Сохранено в SQLite.');await page.reload();await expect(page.getByLabel('Заметки',{exact:true})).toHaveValue('Ask about hours');await expect(page.getByRole('radio',{name:'5',exact:true})).toBeChecked();
  await page.goto('/vacancies?status=saved&q=Rust&search_configuration_id='+config);await expect(page.getByRole('heading',{name:'Rust Backend Engineer'})).toBeVisible();
+ await expect(page.locator('.record-title h3 + .rating-score')).toHaveText('5');
+ await expect(page.locator('.rating-score svg')).toBeVisible();
  await page.screenshot({path:'test-results/vacancies-desktop.png',fullPage:true});
  await page.goto('/conversations/new');await page.getByLabel('Компания',{exact:true}).selectOption(company);await page.getByLabel('Тема').fill('Interview');
  await page.getByLabel('Связанная вакансия').selectOption(vacancy);await page.getByLabel('Другой участник').selectOption('contact');await page.getByLabel('Контакт',{exact:true}).selectOption({label:'Example Recruiter'});
